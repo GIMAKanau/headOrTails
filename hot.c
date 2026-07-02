@@ -3,10 +3,16 @@
 #include <time.h>
 
 int main(void) {
+    char name[100];
     int heads = 0;
     int tails = 0;
 
     srand((unsigned int)time(NULL));
+
+    printf("Who are you?\n> ");
+    scanf("%99s", name);
+
+    printf("Hello, %s!\n", name);
 
     printf("Tossing a coin...\n");
 
@@ -25,9 +31,9 @@ int main(void) {
     printf("Heads: %d, Tails: %d\n", heads, tails);
 
     if (heads > tails) {
-        printf("You won\n");
+        printf("%s won!\n", name);
     } else {
-        printf("You lost\n");
+        printf("%s lost!\n", name);
     }
 
     return 0;
